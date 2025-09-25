@@ -1,0 +1,1478 @@
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>การงานอาชีพ ม.4 - เว็บไซต์เพื่อการศึกษา</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Kanit', sans-serif;
+        }
+        
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #4cc9f0;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4ade80;
+            --warning: #fbbf24;
+            --danger: #f87171;
+            --gray: #6c757d;
+            --card-bg: #ffffff;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --radius: 12px;
+            --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        /* Header Styles */
+        header {
+            background: var(--gradient);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" opacity="0.1"><path d="M20,20 L80,20 L80,80 L20,80 Z" fill="white" stroke="white" stroke-width="2"/><circle cx="50" cy="50" r="15" fill="white"/></svg>');
+            background-size: 200px;
+            opacity: 0.1;
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 1rem;
+        }
+        
+        .creator-info {
+            background: rgba(255, 255, 255, 0.2);
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+        
+        /* Navigation */
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            margin: -2rem auto 2rem;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .tab {
+            flex: 1;
+            padding: 1.2rem 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            min-width: 150px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .tab::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient);
+            transition: left 0.3s ease;
+            z-index: -1;
+        }
+        
+        .tab i {
+            font-size: 1.5rem;
+            transition: transform 0.3s;
+        }
+        
+        .tab:hover {
+            color: white;
+        }
+        
+        .tab:hover::before {
+            left: 0;
+        }
+        
+        .tab:hover i {
+            transform: scale(1.2);
+        }
+        
+        .tab.active {
+            background: var(--gradient);
+            color: white;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem 2rem;
+        }
+        
+        .content-section {
+            display: none;
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .content-section.active {
+            display: block;
+        }
+        
+        h2 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 2px solid #eaeaea;
+            font-size: 2rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        
+        h3 {
+            color: var(--secondary);
+            margin: 2rem 0 1.2rem;
+            font-size: 1.5rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        p {
+            margin-bottom: 1.2rem;
+            text-align: justify;
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+        
+        ul, ol {
+            margin-left: 1.8rem;
+            margin-bottom: 1.8rem;
+        }
+        
+        li {
+            margin-bottom: 0.7rem;
+            font-size: 1.1rem;
+        }
+        
+        /* Summary Box */
+        .summary-box {
+            background: linear-gradient(135deg, #e8f4ff, #d4e7ff);
+            border-left: 4px solid var(--primary);
+            padding: 1.8rem;
+            margin: 2rem 0;
+            border-radius: 0 var(--radius) var(--radius) 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .summary-box h3 {
+            color: var(--primary);
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        /* Career Grid */
+        .career-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.8rem;
+            margin-top: 1.8rem;
+        }
+        
+        .career-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 1.8rem;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 4px solid var(--accent);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .career-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .career-card h4 {
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+            font-size: 1.3rem;
+        }
+        
+        .keyword-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+        
+        .keyword {
+            background: var(--accent);
+            color: white;
+            padding: 0.3rem 0.7rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+        
+        /* Memory Tips */
+        .memory-tips {
+            background: linear-gradient(135deg, #fff9e6, #ffefc8);
+            border-left: 4px solid var(--warning);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 var(--radius) var(--radius) 0;
+        }
+        
+        .memory-tips h4 {
+            color: #b45309;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Interactive Elements */
+        .interactive-element {
+            background: #f0f7ff;
+            border: 1px solid var(--accent);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .interactive-element:hover {
+            background: #e1efff;
+            transform: translateY(-2px);
+        }
+        
+        .interactive-element h4 {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+        
+        .interactive-content {
+            display: none;
+            margin-top: 0.8rem;
+            animation: slideDown 0.3s ease;
+        }
+        
+        @keyframes slideDown {
+            from { opacity: 0; max-height: 0; }
+            to { opacity: 1; max-height: 500px; }
+        }
+        
+        /* Quiz Container */
+        .quiz-container {
+            background: #f9f9f9;
+            padding: 2rem;
+            border-radius: var(--radius);
+            margin-top: 2rem;
+            border: 1px solid #eaeaea;
+        }
+        
+        .question {
+            margin-bottom: 1.8rem;
+            padding: 1.5rem;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        .options label {
+            display: block;
+            margin-bottom: 0.8rem;
+            cursor: pointer;
+            padding: 0.8rem;
+            border-radius: 8px;
+            transition: background 0.2s;
+            border: 1px solid #eaeaea;
+        }
+        
+        .options label:hover {
+            background: #f0f4ff;
+            border-color: var(--accent);
+        }
+        
+        button {
+            background: var(--gradient);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.8rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+            font-weight: 500;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+        }
+        
+        .result {
+            margin-top: 1.5rem;
+            font-weight: bold;
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            text-align: center;
+            font-size: 1.1rem;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--gradient);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+        
+        /* Progress Bar */
+        .progress-bar {
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            margin: 1rem 0;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--success), #22c55e);
+            width: 0%;
+            transition: width 0.5s;
+            border-radius: 10px;
+        }
+        
+        /* Flashcard */
+        .flashcard-container {
+            perspective: 1000px;
+            margin: 2rem 0;
+            display: flex;
+            justify-content: center;
+        }
+        
+        .flashcard {
+            width: 100%;
+            max-width: 500px;
+            height: 250px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.8s;
+            cursor: pointer;
+        }
+        
+        .flashcard.flipped {
+            transform: rotateY(180deg);
+        }
+        
+        .flashcard-front, .flashcard-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+        
+        .flashcard-front {
+            background: var(--gradient);
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 500;
+        }
+        
+        .flashcard-back {
+            background: white;
+            color: var(--dark);
+            transform: rotateY(180deg);
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        /* Learning Objectives */
+        .learning-objectives {
+            background: linear-gradient(135deg, #f0f7ff, #e1efff);
+            border-radius: var(--radius);
+            padding: 2rem;
+            margin: 2rem 0;
+            border-left: 4px solid var(--accent);
+        }
+        
+        .learning-objectives h3 {
+            color: var(--primary);
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        /* Unit Cards */
+        .unit-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.8rem;
+            margin: 2rem 0;
+        }
+        
+        .unit-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 1.8rem;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+            border-top: 4px solid var(--accent);
+            cursor: pointer;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .unit-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .unit-card h3 {
+            color: var(--primary);
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .unit-card .icon {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+        
+        /* Content Navigation */
+        .content-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #eaeaea;
+        }
+        
+        .content-nav button {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        /* Table Styles */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+        
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #eaeaea;
+        }
+        
+        th {
+            background: var(--gradient);
+            color: white;
+            font-weight: 500;
+        }
+        
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        
+        tr:hover {
+            background: #f0f4ff;
+        }
+        
+        /* Image Container */
+        .image-container {
+            text-align: center;
+            margin: 1.5rem 0;
+        }
+        
+        .image-container img {
+            max-width: 100%;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+        
+        .image-caption {
+            font-style: italic;
+            margin-top: 0.5rem;
+            color: var(--gray);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-tabs {
+                flex-direction: column;
+            }
+            
+            .tab {
+                min-width: 100%;
+            }
+            
+            .career-grid, .unit-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                padding: 0 1rem 1rem;
+            }
+            
+            .content-section {
+                padding: 1.5rem;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            h2 {
+                font-size: 1.7rem;
+            }
+            
+            .content-nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .content-nav button {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+        
+        /* Scroll to Top Button */
+        .scroll-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--primary);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+            z-index: 100;
+            opacity: 0;
+            visibility: hidden;
+        }
+        
+        .scroll-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .scroll-to-top:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+        }
+        
+        /* Breadcrumb */
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        
+        .breadcrumb a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+        
+        .breadcrumb span {
+            margin: 0 0.5rem;
+        }
+        
+        /* Highlight Box */
+        .highlight-box {
+            background: linear-gradient(135deg, #fff0f0, #ffe6e6);
+            border-left: 4px solid var(--danger);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 var(--radius) var(--radius) 0;
+        }
+        
+        .highlight-box h4 {
+            color: #b91c1c;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1><i class="fas fa-briefcase"></i> การงานอาชีพ ม.4</h1>
+            <p class="subtitle">เว็บไซต์เพื่อการศึกษาและสรุปเนื้อหาสำคัญ</p>
+            <div class="creator-info">
+                <i class="fas fa-users"></i> จัดทำโดยนักเรียนชั้นมัธยมศึกษาปีที่ 4/4 | THEPBODINT
+            </div>
+        </div>
+    </header>
+    
+    <div class="nav-container">
+        <div class="nav-tabs">
+            <div class="tab active" data-tab="intro">
+                <i class="fas fa-home"></i>
+                <span>หน้าแรก</span>
+            </div>
+            <div class="tab" data-tab="unit1">
+                <i class="fas fa-user-check"></i>
+                <span>หลักการทำงาน</span>
+            </div>
+            <div class="tab" data-tab="unit2">
+                <i class="fas fa-home"></i>
+                <span>การจัดการในบ้าน</span>
+            </div>
+            <div class="tab" data-tab="unit3">
+                <i class="fas fa-utensils"></i>
+                <span>อาหารและโภชนาการ</span>
+            </div>
+            <div class="tab" data-tab="unit4">
+                <i class="fas fa-seedling"></i>
+                <span>การเพาะปลูกพืช</span>
+            </div>
+            <div class="tab" data-tab="quiz">
+                <i class="fas fa-question-circle"></i>
+                <span>แบบทดสอบ</span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="container">
+        <!-- หน้าแรก -->
+        <div id="intro" class="content-section active">
+            <div class="breadcrumb">
+                <a href="#" onclick="switchTab('intro')">หน้าแรก</a>
+            </div>
+            
+            <h2><i class="fas fa-home"></i> วิชาการงานอาชีพ ม.4</h2>
+            <p>วิชาการงานอาชีพสำหรับนักเรียนชั้นมัธยมศึกษาปีที่ 4 มุ่งเน้นการพัฒนาทักษะการจัดการและการแก้ปัญหาที่จำเป็นต่อการดำรงชีวิตอย่างมีคุณภาพ โดยแบ่งเนื้อหาออกเป็น 4 หน่วยการเรียนรู้หลัก ซึ่งเป็นพื้นฐานสำคัญสำหรับการดำเนินชีวิตในอนาคต</p>
+            
+            <div class="learning-objectives">
+                <h3><i class="fas fa-bullseye"></i> จุดประสงค์การเรียนรู้</h3>
+                <ul>
+                    <li>เข้าใจหลักการทำงานเพื่อการดำรงชีวิต</li>
+                    <li>สามารถจัดการงานบ้านและทรัพยากรในครัวเรือนได้อย่างมีประสิทธิภาพ</li>
+                    <li>รู้จักหลักการเลือกซื้อ ปรุง และถนอมอาหาร</li>
+                    <li>เข้าใจกระบวนการเพาะปลูกพืชและปัจจัยที่เกี่ยวข้อง</li>
+                </ul>
+            </div>
+            
+            <div class="unit-cards">
+                <div class="unit-card" onclick="switchTab('unit1')">
+                    <div class="icon">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <h3>หน่วยที่ 1: หลักการทำงานเพื่อการดำรงชีวิต</h3>
+                    <p>เรียนรู้เกี่ยวกับความสำคัญของการทำงาน ทักษะที่จำเป็น และหลักการใช้พลังงานอย่างคุ้มค่า</p>
+                    <div class="keyword-list">
+                        <span class="keyword">ทักษะการทำงาน</span>
+                        <span class="keyword">ความคิดสร้างสรรค์</span>
+                        <span class="keyword">คุณธรรมจริยธรรม</span>
+                    </div>
+                </div>
+                
+                <div class="unit-card" onclick="switchTab('unit2')">
+                    <div class="icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h3>หน่วยที่ 2: การจัดการในบ้าน</h3>
+                    <p>ศึกษาการวางแผนงานบ้าน การทำความสะอาด และการจัดตกแต่งบ้านอย่างมีประสิทธิภาพ</p>
+                    <div class="keyword-list">
+                        <span class="keyword">การวางแผน</span>
+                        <span class="keyword">การทำความสะอาด</span>
+                        <span class="keyword">ความปลอดภัย</span>
+                    </div>
+                </div>
+                
+                <div class="unit-card" onclick="switchTab('unit3')">
+                    <div class="icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3>หน่วยที่ 3: อาหารและโภชนาการ</h3>
+                    <p>เข้าใจหลักการเลือกซื้ออาหาร การปรุงอาหาร และการถนอมอาหารอย่างถูกวิธี</p>
+                    <div class="keyword-list">
+                        <span class="keyword">โภชนาการ</span>
+                        <span class="keyword">การถนอมอาหาร</span>
+                        <span class="keyword">ความปลอดภัย</span>
+                    </div>
+                </div>
+                
+                <div class="unit-card" onclick="switchTab('unit4')">
+                    <div class="icon">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <h3>หน่วยที่ 4: การเพาะปลูกพืช</h3>
+                    <p>เรียนรู้ปัจจัยที่เกี่ยวข้องกับการปลูกพืช และวิธีการเตรียมดินและพันธุ์พืช</p>
+                    <div class="keyword-list">
+                        <span class="keyword">ปัจจัยการเจริญเติบโต</span>
+                        <span class="keyword">การเตรียมดิน</span>
+                        <span class="keyword">การขยายพันธุ์</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="summary-box">
+                <h3><i class="fas fa-star"></i> สรุปประเด็นสำคัญ</h3>
+                <p>วิชาการงานอาชีพ ม.4 มุ่งเน้นการพัฒนาทักษะชีวิตที่จำเป็นสำหรับการดำรงชีวิตอย่างมีคุณภาพ ครอบคลุมทั้งด้านการทำงาน การจัดการบ้าน อาหารและการเกษตร ซึ่งล้วนเป็นพื้นฐานสำคัญสำหรับการดำเนินชีวิตในอนาคต</p>
+            </div>
+            
+            <div class="highlight-box">
+                <h4><i class="fas fa-lightbulb"></i> เกี่ยวกับเว็บไซต์นี้</h4>
+                <p>เว็บไซต์นี้เป็นส่วนหนึ่งของโครงงานห้องเรียนวิชาการงานอาชีพ โดยนักเรียนชั้นมัธยมศึกษาปีที่ 4/4 โรงเรียน THEPBODINT เพื่อนำเสนอเนื้อหาการเรียนการสอนในรูปแบบดิจิทัลที่ทันสมัยและเข้าถึงง่าย</p>
+            </div>
+        </div>
+        
+        <!-- หน่วยที่ 1: หลักการทำงานเพื่อการดำรงชีวิต -->
+        <div id="unit1" class="content-section">
+            <div class="breadcrumb">
+                <a href="#" onclick="switchTab('intro')">หน้าแรก</a> <span>></span> หน่วยที่ 1: หลักการทำงานเพื่อการดำรงชีวิต
+            </div>
+            
+            <h2><i class="fas fa-user-check"></i> หน่วยที่ 1: หลักการทำงานเพื่อการดำรงชีวิต</h2>
+            <p>หน่วยนี้มุ่งเน้นให้ผู้เรียนเข้าใจความสำคัญของการทำงาน และพัฒนาทักษะที่จำเป็นสำหรับการดำรงชีวิตอย่างมีประสิทธิภาพ</p>
+            
+            <div class="learning-objectives">
+                <h3><i class="fas fa-bullseye"></i> จุดประสงค์การเรียนรู้</h3>
+                <ul>
+                    <li>เข้าใจความสำคัญของการทำงานเพื่อการดำรงชีวิต</li>
+                    <li>พัฒนาทักษะการทำงานที่จำเป็น</li>
+                    <li>มีเจตคติและคุณธรรมที่ดีในการทำงาน</li>
+                    <li>รู้จักใช้พลังงานและทรัพยากรอย่างคุ้มค่า</li>
+                </ul>
+            </div>
+            
+            <h3><i class="fas fa-info-circle"></i> 1. ความสำคัญของการทำงานเพื่อการดำรงชีวิต</h3>
+            <p><strong>การทำงานเพื่อการดำรงชีวิต</strong> คือ การทำงานที่เกี่ยวข้องกับการดำเนินชีวิตประจำวันทั่วไป ซึ่งครอบคลุมตั้งแต่การดูแลรักษาที่อยู่อาศัย, การซ่อมแซมสิ่งของเครื่องใช้, การสร้างชิ้นงานเพื่อใช้ในชีวิตประจำวัน ไปจนถึงการต่อยอดเพื่อสร้างรายได้และอาชีพ</p>
+            
+            <p>การทำงานเหล่านี้มีความสำคัญในหลายมิติ:</p>
+            <ul>
+                <li><strong>เพื่อตนเอง:</strong> ช่วยให้สามารถช่วยเหลือตนเองได้ ประหยัดค่าใช้จ่าย และสร้างความภาคภูมิใจในตนเอง</li>
+                <li><strong>เพื่อครอบครัว:</strong> สามารถช่วยเหลือครอบครัวในด้านต่างๆ เช่น การเลือกซื้ออาหารเพื่อนำมาบริโภค หรือสร้างรายได้ให้ครอบครัว</li>
+                <li><strong>เพื่อชุมชนและประเทศชาติ:</strong> การทำงานที่มีประสิทธิภาพยังส่งผลดีต่อสังคมและประเทศชาติโดยรวม</li>
+            </ul>
+            
+            <h3><i class="fas fa-cogs"></i> 2. หลักการทำงานให้ประสบความสำเร็จ</h3>
+            <p>เพื่อให้การทำงานเพื่อการดำรงชีวิตประสบความสำเร็จ ควรคำนึงถึงหลักการที่สำคัญ 4 ประการ ดังนี้:</p>
+            
+            <div class="interactive-element" onclick="toggleContent(this)">
+                <h4>2.1 มีทักษะในการทำงาน <span>+</span></h4>
+                <div class="interactive-content">
+                    <p>การทำงานทุกประเภทจำเป็นต้องมีทักษะเพื่อช่วยให้งานมีประสิทธิภาพตามเป้าหมายที่ตั้งไว้ โดยทักษะที่สำคัญประกอบด้วย:</p>
+                    <ul>
+                        <li><strong>ทักษะการทำงานร่วมกัน:</strong> ความสามารถในการทำงานเป็นทีม รับฟังความคิดเห็น และประสานงานกับผู้อื่น</li>
+                        <li><strong>ทักษะการจัดการงาน:</strong> การวางแผน จัดลำดับความสำคัญ และบริหารเวลาในการทำงาน</li>
+                        <li><strong>ทักษะการแก้ปัญหา:</strong> การวิเคราะห์สถานการณ์และหาวิธีแก้ไขปัญหาอย่างมีระบบ</li>
+                        <li><strong>ทักษะการแสวงหาความรู้:</strong> การค้นคว้าหาความรู้ใหม่ๆ อย่างต่อเนื่อง</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="interactive-element" onclick="toggleContent(this)">
+                <h4>2.2 มีความคิดสร้างสรรค์ในการทำงาน <span>+</span></h4>
+                <div class="interactive-content">
+                    <p>ความคิดสร้างสรรค์เป็นพื้นฐานสำคัญที่ทำให้ชิ้นงานมีความแปลกใหม่ มีคุณภาพ และสามารถสร้างมูลค่าเพิ่มได้ โดยมีองค์ประกอบ 4 ลักษณะ ได้แก่:</p>
+                    <ul>
+                        <li><strong>ความคิดริเริ่ม:</strong> การเสนอแนวคิดใหม่ๆ ที่แตกต่างจากเดิม</li>
+                        <li><strong>ความคล่องในการคิด:</strong> การคิดหาคำตอบหรือแนวทางได้หลายวิธีในเวลาอันรวดเร็ว</li>
+                        <li><strong>ความยืดหยุ่นในการคิด:</strong> การปรับเปลี่ยนแนวทางเมื่อสถานการณ์เปลี่ยนแปลง</li>
+                        <li><strong>ความละเอียดลออ:</strong> การใส่ใจในรายละเอียดของงาน</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="interactive-element" onclick="toggleContent(this)">
+                <h4>2.3 มีคุณธรรม จริยธรรม เจตคติ และลักษณะนิสัยที่ดีในการทำงาน <span>+</span></h4>
+                <div class="interactive-content">
+                    <p>นอกเหนือจากทักษะฝีมือแล้ว สิ่งสำคัญที่จะทำให้การทำงานประสบความสำเร็จคือคุณธรรมและจริยธรรม ซึ่งประกอบด้วย:</p>
+                    <ul>
+                        <li><strong>คุณธรรมและจริยธรรม:</strong> เช่น ความซื่อสัตย์, ความรับผิดชอบ, ความขยันอดทน, ความมีวินัยตรงต่อเวลา และการประกอบอาชีพที่สุจริต</li>
+                        <li><strong>เจตคติ:</strong> การมีทัศนคติที่ดีต่องาน, เพื่อนร่วมงาน และองค์กร จะช่วยให้ทำงานได้อย่างมีความสุขและสร้างแรงบันดาลใจให้ผู้อื่น</li>
+                        <li><strong>ลักษณะนิสัยที่ดี:</strong> เช่น ความมุ่งมั่นตั้งใจทำงาน และการรับผิดชอบต่องานที่ได้รับมอบหมาย</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="interactive-element" onclick="toggleContent(this)">
+                <h4>2.4 การใช้พลังงาน ทรัพยากรอย่างคุ้มค่าและยั่งยืน <span>+</span></h4>
+                <div class="interactive-content">
+                    <p>การทำงานที่ดีต้องคำนึงถึงความรับผิดชอบต่อสังคมและสิ่งแวดล้อม โดยควรวางแผนการทำงานเพื่อใช้ทรัพยากรให้คุ้มค่าที่สุด ไม่ก่อให้เกิดขยะและมลพิษ หลักการปฏิบัติมีดังนี้:</p>
+                    <ul>
+                        <li><strong>การใช้อย่างประหยัด:</strong> ใช้เท่าที่จำเป็น</li>
+                        <li><strong>การนำกลับมาใช้ซ้ำ:</strong> เช่น การใช้กระดาษทั้งสองหน้า</li>
+                        <li><strong>การซ่อมแซม:</strong> เพื่อยืดอายุการใช้งานของสิ่งของ</li>
+                        <li><strong>การใช้สิ่งอื่นทดแทน:</strong> เพื่อลดการใช้ทรัพยากรธรรมชาติ</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="memory-tips">
+                <h4><i class="fas fa-lightbulb"></i> เทคนิคการจำ:</h4>
+                <p>จำหลักการทำงานด้วยคำว่า "ทักษะ-ความคิด-คุณธรรม-ทรัพยากร"</p>
+            </div>
+            
+            <div class="summary-box">
+                <h3><i class="fas fa-star"></i> สรุปหน่วยที่ 1</h3>
+                <p>หลักการทำงานเพื่อการดำรงชีวิตประกอบด้วยการพัฒนาทักษะการทำงาน การมีความคิดสร้างสรรค์ การมีคุณธรรมจริยธรรม และการรู้จักใช้ทรัพยากรอย่างคุ้มค่า ซึ่งล้วนเป็นพื้นฐานสำคัญสำหรับการดำรงชีวิตอย่างมีคุณภาพ</p>
+            </div>
+            
+            <div class="content-nav">
+                <button onclick="switchTab('intro')"><i class="fas fa-arrow-left"></i> กลับไปหน้าแรก</button>
+                <button onclick="switchTab('unit2')">หน่วยที่ 2: การจัดการในบ้าน <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+        
+        <!-- หน่วยที่ 2: การจัดการในบ้าน -->
+        <div id="unit2" class="content-section">
+            <div class="breadcrumb">
+                <a href="#" onclick="switchTab('intro')">หน้าแรก</a> <span>></span> หน่วยที่ 2: การจัดการในบ้าน
+            </div>
+            
+            <h2><i class="fas fa-home"></i> หน่วยที่ 2: การจัดการในบ้าน</h2>
+            <p>หน่วยนี้มุ่งเน้นให้ผู้เรียนสามารถจัดการงานบ้านและทรัพยากรในครัวเรือนได้อย่างมีประสิทธิภาพ</p>
+            
+            <div class="learning-objectives">
+                <h3><i class="fas fa-bullseye"></i> จุดประสงค์การเรียนรู้</h3>
+                <ul>
+                    <li>สามารถวางแผนการทำงานและการใช้ทรัพยากรในบ้าน</li>
+                    <li>รู้หลักการทำความสะอาดบ้านและอุปกรณ์ต่างๆ</li>
+                    <li>เข้าใจความปลอดภัยในการทำงานบ้าน</li>
+                    <li>สามารถจัดตกแต่งบ้านและบริเวณบ้านได้อย่างเหมาะสม</li>
+                </ul>
+            </div>
+            
+            <h3><i class="fas fa-clipboard-list"></i> 1. การวางแผนการทำงานและการใช้ทรัพยากรในบ้าน</h3>
+            <p>การวางแผนเป็นขั้นตอนแรกที่สำคัญเพื่อให้การทำงานบ้านมีประสิทธิภาพ ช่วยให้ประหยัดเวลาและแรงงาน ทำงานเสร็จตามเป้าหมาย และลดข้อผิดพลาด</p>
+            
+            <p><strong>ขั้นตอนการวางแผน:</strong></p>
+            <ol>
+                <li><strong>การสำรวจและวิเคราะห์งาน:</strong> เริ่มจากการสำรวจว่ามีงานอะไรบ้างที่ต้องทำในบ้าน</li>
+                <li><strong>การวางแผน:</strong> กำหนดวัตถุประสงค์ จัดลำดับความสำคัญของงาน กำหนดผู้รับผิดชอบและระยะเวลา</li>
+                <li><strong>การปฏิบัติงานตามแผน:</strong> ลงมือทำงานตามแผนที่วางไว้</li>
+                <li><strong>การประเมินผล:</strong> ตรวจสอบผลงานเพื่อนำไปปรับปรุงแก้ไขในครั้งต่อไป</li>
+            </ol>
+            
+            <p><strong>ทรัพยากรที่ต้องจัดการ:</strong> การวางแผนต้องคำนึงถึงการใช้ทรัพยากรในครอบครัวให้คุ้มค่า ซึ่งประกอบด้วย:</p>
+            <ul>
+                <li><strong>เวลา:</strong> ทุกคนมีเท่ากัน แต่ต้องบริหารจัดการให้ดี</li>
+                <li><strong>แรงงาน:</strong> คือสมาชิกในครอบครัวที่ต้องช่วยกันทำงาน</li>
+                <li><strong>ความรู้ ความสามารถ และทักษะ:</strong> การทำงานตามความถนัดจะช่วยให้งานมีประสิทธิภาพ</li>
+                <li><strong>เงิน:</strong> ต้องมีการวางแผนการใช้จ่าย ทำบัญชีครัวเรือน และจัดสรรเงินออมเพื่อความมั่นคง</li>
+            </ul>
+            
+            <h3><i class="fas fa-broom"></i> 2. การทำความสะอาดและดูแลรักษาบ้าน</h3>
+            <p>การทำความสะอาดบ้านอย่างสม่ำเสมอจะช่วยให้บ้านถูกสุขลักษณะ น่าอยู่ และปลอดภัยจากเชื้อโรคและสัตว์พาหะต่างๆ</p>
+            
+            <p><strong>หลักการและขั้นตอนการทำความสะอาด:</strong></p>
+            <ul>
+                <li><strong>วางแผนและเตรียมอุปกรณ์:</strong> เตรียมอุปกรณ์ที่จำเป็นให้พร้อมก่อนเริ่มทำงาน</li>
+                <li><strong>จัดระเบียบ:</strong> เคลียร์พื้นที่และเก็บของที่วางเกะกะให้เข้าที่</li>
+                <li><strong>ทำความสะอาดจากบนลงล่าง:</strong> เริ่มจากที่สูง เช่น ปัดหยากไย่บนเพดาน แล้วค่อยไล่ลงมาทำความสะอาดพื้น</li>
+                <li><strong>กำจัดฝุ่นและเช็ดถู:</strong> ใช้เครื่องดูดฝุ่นหรือไม้กวาดกำจัดฝุ่น จากนั้นจึงเช็ดถูพื้นผิวต่างๆ</li>
+            </ul>
+            
+            <h3><i class="fas fa-shield-alt"></i> 3. ความปลอดภัยในการทำงานบ้าน</h3>
+            <p>เป็นสิ่งที่ต้องให้ความสำคัญอย่างยิ่ง เพื่อป้องกันอุบัติเหตุที่อาจเป็นอันตรายต่อชีวิตและทรัพย์สิน</p>
+            
+            <p><strong>แนวทางปฏิบัติเพื่อความปลอดภัย:</strong></p>
+            <ul>
+                <li><strong>ป้องกันอุบัติเหตุทั่วไป:</strong> เช่น ตรวจสอบเครื่องใช้ไฟฟ้าให้อยู่ในสภาพดีและติดตั้งเครื่องตรวจจับควัน</li>
+                <li><strong>ความปลอดภัยในการใช้อุปกรณ์:</strong> เลือกใช้อุปกรณ์ให้เหมาะสมกับงาน และควรปิดสวิตช์พร้อมถอดปลั๊กเครื่องใช้ไฟฟ้าทุกครั้งหลังใช้งาน</li>
+                <li><strong>ความปลอดภัยจากการใช้สารเคมี:</strong> ควรอ่านฉลากและสวมอุปกรณ์ป้องกัน เช่น ถุงมือและหน้ากากอนามัย และเก็บให้พ้นมือเด็ก</li>
+            </ul>
+            
+            <h3><i class="fas fa-paint-brush"></i> 4. การจัดตกแต่งบ้านและบริเวณบ้าน</h3>
+            <p>การจัดตกแต่งบ้านให้สวยงามจะช่วยสร้างบรรยากาศที่ดีและทำให้บ้านน่าอยู่ยิ่งขึ้น</p>
+            
+            <p><strong>หลักการจัดตกแต่ง:</strong> ควรคำนึงถึง ความปลอดภัย, ความสะอาด, ความสวยงาม, ความประหยัด และความสะดวกสบาย</p>
+            
+            <p><strong>การจัดตกแต่งบริเวณบ้าน:</strong></p>
+            <ul>
+                <li><strong>สนามหญ้า:</strong> ควรตัดหญ้าให้สั้นเสมอเพื่อความสวยงามและป้องกันสัตว์มีพิษ</li>
+                <li><strong>การปลูกต้นไม้:</strong> สามารถปลูกไม้ดอกไม้ประดับเพื่อความสวยงามสดชื่น หรือปลูกไม้ผลและพืชผักสวนครัวเพื่อใช้ประโยชน์</li>
+                <li><strong>การตกแต่งมุมบ้าน:</strong> อาจจัดวางไม้กระถาง หรือแขวนโมบายเพื่อเพิ่มความสวยงาม</li>
+            </ul>
+            
+            <div class="memory-tips">
+                <h4><i class="fas fa-lightbulb"></i> เทคนิคการจำ:</h4>
+                <p>จำขั้นตอนการจัดการบ้านด้วยคำว่า "วางแผน-ทำความสะอาด-ดูแลรักษา-ปลอดภัย-จัดตกแต่ง"</p>
+            </div>
+            
+            <div class="summary-box">
+                <h3><i class="fas fa-star"></i> สรุปหน่วยที่ 2</h3>
+                <p>การจัดการในบ้านประกอบด้วยการวางแผนงาน การทำความสะอาด การดูแลรักษา ความปลอดภัย และการจัดตกแต่ง ซึ่งล้วนเป็นทักษะสำคัญสำหรับการดำรงชีวิตในครัวเรือน</p>
+            </div>
+            
+            <div class="flashcard-container">
+                <div class="flashcard" onclick="this.classList.toggle('flipped')">
+                    <div class="flashcard-front">
+                        <p>ขั้นตอนแรกในการจัดการบ้านคืออะไร?</p>
+                    </div>
+                    <div class="flashcard-back">
+                        <p>การวางแผนการทำงานและการใช้ทรัพยากรในบ้าน</p>
+                        <i class="fas fa-check-circle" style="color: var(--success); font-size: 2rem;"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="content-nav">
+                <button onclick="switchTab('unit1')"><i class="fas fa-arrow-left"></i> หน่วยที่ 1: หลักการทำงาน</button>
+                <button onclick="switchTab('unit3')">หน่วยที่ 3: อาหารและโภชนาการ <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+        
+        <!-- หน่วยที่ 3: อาหารและโภชนาการ -->
+        <div id="unit3" class="content-section">
+            <div class="breadcrumb">
+                <a href="#" onclick="switchTab('intro')">หน้าแรก</a> <span>></span> หน่วยที่ 3: อาหารและโภชนาการ
+            </div>
+            
+            <h2><i class="fas fa-utensils"></i> หน่วยที่ 3: อาหารและโภชนาการ</h2>
+            <p>หน่วยนี้มุ่งเน้นให้ผู้เรียนเข้าใจหลักการเลือกซื้อ ปรุง และถนอมอาหารอย่างถูกวิธี</p>
+            
+            <div class="learning-objectives">
+                <h3><i class="fas fa-bullseye"></i> จุดประสงค์การเรียนรู้</h3>
+                <ul>
+                    <li>รู้หลักการเลือกซื้ออาหารอย่างถูกต้อง</li>
+                    <li>เข้าใจวิธีการเลือกซื้ออาหารประเภทต่างๆ</li>
+                    <li>สามารถเตรียมและปรุงอาหารได้อย่างเหมาะสม</li>
+                    <li>รู้จักวิธีการแปรรูปและถนอมอาหาร</li>
+                </ul>
+            </div>
+            
+            <h3><i class="fas fa-shopping-cart"></i> 1. หลักการเลือกซื้ออาหาร</h3>
+            <p>การเลือกซื้ออาหารให้ได้คุณภาพและปลอดภัย ควรยึดหลัก <strong>"3 ป"</strong> คือ <strong>ปลอดภัย ประโยชน์ และประหยัด</strong></p>
+            
+            <ul>
+                <li><strong>ปลอดภัย (Safety):</strong> เป็นหลักการที่สำคัญที่สุด ควรเลือกซื้ออาหารจากแหล่งที่น่าเชื่อถือ สะอาด ได้มาตรฐาน ตรวจสอบฉลาก วันผลิต/วันหมดอายุ และเครื่องหมายรับรองต่างๆ เช่น อย.</li>
+                <li><strong>ประโยชน์ (Benefit):</strong> เลือกซื้ออาหารที่สดใหม่ มีคุณค่าทางโภชนาการครบถ้วนตามหลักอาหาร 5 หมู่ เพื่อให้ร่างกายได้รับประโยชน์สูงสุด</li>
+                <li><strong>ประหยัด (Economy):</strong> คำนึงถึงความคุ้มค่าทั้งด้านการเงิน เวลา และแรงงาน ควรเลือกซื้ออาหารตามฤดูกาล เพราะจะได้สินค้าคุณภาพดีและราคาถูก</li>
+                <li><strong>คุณภาพดี (Good Quality):</strong> ผู้ซื้อควรมีความรู้ในการเลือกซื้ออาหารแต่ละประเภท เพื่อให้ได้อาหารที่สดใหม่และมีคุณภาพ</li>
+            </ul>
+            
+            <h3><i class="fas fa-utensil-spoon"></i> 2. การเตรียมและการปรุงอาหาร</h3>
+            <p>การเตรียมอาหารคือขั้นตอนที่ทำให้อาหารพร้อมนำไปปรุงหรือบริโภค เช่น การล้าง ปอก หั่น สับ ส่วนการปรุงอาหารคือการใช้ความร้อนทำให้อาหารสุก</p>
+            
+            <p><strong>หลักการและประโยชน์:</strong> การปรุงอาหารที่ถูกวิธีนอกจากจะช่วยทำลายเชื้อโรค ทำให้อาหารสะอาดปลอดภัยแล้ว ยังช่วยให้อาหารย่อยง่ายขึ้น มีกลิ่น รสชาติ และสีสันน่ารับประทานมากขึ้นด้วย ผู้ประกอบอาหารต้องใช้ทั้งศาสตร์ (ความรู้ทางวิทยาศาสตร์เกี่ยวกับความร้อน) และศิลป์ (การจัดวางให้สวยงาม) เพื่อให้อาหารมีคุณภาพและน่ารับประทาน</p>
+            
+            <h3><i class="fas fa-box"></i> 3. การแปรรูปอาหาร</h3>
+            <p>การแปรรูปอาหาร คือ กระบวนการที่เปลี่ยนสภาพวัตถุดิบให้เป็นผลิตภัณฑ์ใหม่ เพื่อยืดอายุการเก็บรักษา เพิ่มมูลค่า สร้างความหลากหลาย และสะดวกต่อการบริโภค ตัวอย่างเช่น การทำกล้วยตาก กล้วยกวน ปลาเค็ม ผักดอง และน้ำผลไม้</p>
+            
+            <h3><i class="fas fa-box-open"></i> 4. การถนอมอาหาร</h3>
+            <p>การถนอมอาหารเป็นกระบวนการที่ช่วยยืดอายุอาหารให้เก็บไว้บริโภคได้นานขึ้น โดยเฉพาะเมื่อมีผลผลิตตามฤดูกาลออกมาจำนวนมาก</p>
+            
+            <p><strong>สาเหตุที่ทำให้อาหารเน่าเสีย:</strong></p>
+            <ul>
+                <li><strong>จากสิ่งมีชีวิต:</strong> เช่น เอนไซม์ในอาหารเอง เชื้อรา แบคทีเรีย และยีสต์</li>
+                <li><strong>จากสารเคมี:</strong> เช่น ปฏิกิริยาเคมีกับอากาศหรือภาชนะที่ไม่เหมาะสม</li>
+                <li><strong>สาเหตุอื่นๆ:</strong> เช่น การบรรจุหีบห่อที่ไม่ดี หรือการขนส่งที่ไม่เหมาะสม</li>
+            </ul>
+            
+            <p><strong>วิธีการถนอมอาหาร:</strong> มีหลากหลายวิธีที่สามารถทำได้ในครัวเรือน</p>
+            <ul>
+                <li><strong>การทำให้แห้ง (Drying):</strong> เป็นการกำจัดน้ำออกจากอาหาร เช่น การตากแดด การอบ หรือการรมควัน</li>
+                <li><strong>การใช้ความร้อน (Heating):</strong> เพื่อฆ่าเชื้อจุลินทรีย์ เช่น การพาสเจอร์ไรซ์ (ใช้ความร้อนต่ำกว่าจุดเดือด) และการสเตอริไลซ์ (การต้มให้เดือด)</li>
+                <li><strong>การใช้ความเย็น (Cooling):</strong> การแช่เย็นหรือแช่แข็งเพื่อชะลอการเจริญเติบโตของจุลินทรีย์</li>
+                <li><strong>การใช้น้ำตาล (Sugaring):</strong> เช่น การเชื่อม การกวน การแช่อิ่ม และการฉาบ</li>
+                <li><strong>การดอง (Pickling/Fermentation):</strong> ใช้เกลือ น้ำส้มสายชู หรือจุลินทรีย์ที่มีประโยชน์ในการยับยั้งการเน่าเสีย</li>
+            </ul>
+            
+            <div class="summary-box">
+                <h3><i class="fas fa-star"></i> สรุปหน่วยที่ 3</h3>
+                <p>อาหารและโภชนาการครอบคลุมกระบวนการตั้งแต่การเลือกซื้อ การเตรียมปรุง การแปรรูป ไปจนถึงการถนอมอาหาร ซึ่งล้วนเป็นทักษะสำคัญสำหรับการดำรงชีวิตอย่างมีสุขภาพดี</p>
+            </div>
+            
+            <div class="content-nav">
+                <button onclick="switchTab('unit2')"><i class="fas fa-arrow-left"></i> หน่วยที่ 2: การจัดการในบ้าน</button>
+                <button onclick="switchTab('unit4')">หน่วยที่ 4: การเพาะปลูกพืช <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+        
+        <!-- หน่วยที่ 4: การเพาะปลูกพืช -->
+        <div id="unit4" class="content-section">
+            <div class="breadcrumb">
+                <a href="#" onclick="switchTab('intro')">หน้าแรก</a> <span>></span> หน่วยที่ 4: การเพาะปลูกพืช
+            </div>
+            
+            <h2><i class="fas fa-seedling"></i> หน่วยที่ 4: การเพาะปลูกพืช</h2>
+            <p>หน่วยนี้มุ่งเน้นให้ผู้เรียนเข้าใจปัจจัยที่เกี่ยวข้องกับการปลูกพืชและวิธีการเพาะปลูกอย่างถูกต้อง</p>
+            
+            <div class="learning-objectives">
+                <h3><i class="fas fa-bullseye"></i> จุดประสงค์การเรียนรู้</h3>
+                <ul>
+                    <li>เข้าใจปัจจัยที่เกี่ยวข้องกับการปลูกพืช</li>
+                    <li>รู้ปัจจัยที่มีอิทธิพลต่อการเจริญเติบโตของพืช</li>
+                    <li>สามารถเตรียมเครื่องมือและอุปกรณ์ในการปลูกพืช</li>
+                    <li>รู้วิธีการเตรียมพันธุ์พืชและดินปลูกพืช</li>
+                </ul>
+            </div>
+            
+            <h3><i class="fas fa-map-marked-alt"></i> 1. ปัจจัยที่ต้องพิจารณาก่อนการปลูกพืช</h3>
+            <p>ก่อนที่จะเริ่มลงมือปลูกพืช ควรคำนึงถึงปัจจัยพื้นฐานที่เกี่ยวข้องกับพื้นที่เพาะปลูก เพื่อให้การดำเนินงานคุ้มค่าและมีประสิทธิภาพ</p>
+            
+            <ul>
+                <li><strong>ความลาดเอียงของพื้นที่:</strong> พื้นที่ควรมีความลาดเอียงเล็กน้อยเพื่อความสะดวกในการให้น้ำและระบายน้ำ</li>
+                <li><strong>ขนาดของพื้นที่:</strong> การเลือกชนิดพืชและเครื่องมือเครื่องจักรต้องคำนึงถึงขนาดพื้นที่ เพื่อให้คุ้มค่าต่อการลงทุน</li>
+                <li><strong>คุณสมบัติของดิน:</strong> ดินที่มีความอุดมสมบูรณ์สูง เช่น ดินสีดำคล้ำ จะส่งผลดีต่อการเจริญเติบโตของพืช</li>
+                <li><strong>ทำเลที่ตั้ง:</strong> ที่ดินควรอยู่ใกล้ตลาดและชุมชนเพื่อความสะดวกในการขนส่งผลผลิต และต้องเป็นที่ดินที่ถูกกฎหมาย</li>
+                <li><strong>แหล่งน้ำ:</strong> น้ำเป็นปัจจัยที่สำคัญอย่างยิ่ง ควรเลือกพื้นที่ที่มีแหล่งน้ำเพียงพอและสะอาด</li>
+            </ul>
+            
+            <h3><i class="fas fa-sun"></i> 2. ปัจจัยที่มีอิทธิพลต่อการเจริญเติบโตของพืช</h3>
+            <p>เป็นปัจจัยแวดล้อมภายนอกที่มีผลโดยตรงต่อการเจริญเติบโตและการให้ผลผลิตของพืช ประกอบด้วย:</p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>ปัจจัย</th>
+                        <th>ความสำคัญ</th>
+                        <th>ตัวอย่าง</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>ดิน (Soil)</strong></td>
+                        <td>เป็นแหล่งยึดเกาะของรากพืช กักเก็บน้ำ อากาศ และธาตุอาหารที่จำเป็น</td>
+                        <td>ดินร่วนซุย อุดมสมบูรณ์</td>
+                    </tr>
+                    <tr>
+                        <td><strong>น้ำ (Water)</strong></td>
+                        <td>ช่วยละลายธาตุอาหารในดิน, เป็นวัตถุดิบในการสังเคราะห์แสง, ทำให้เซลล์พืชเต่งตึง</td>
+                        <td>น้ำสะอาดเพียงพอ</td>
+                    </tr>
+                    <tr>
+                        <td><strong>อุณหภูมิ (Temperature)</strong></td>
+                        <td>มีผลต่อกระบวนการหายใจและการสังเคราะห์แสง</td>
+                        <td>15-40°C (ขึ้นอยู่กับชนิดพืช)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>แสงสว่าง (Light)</strong></td>
+                        <td>เป็นแหล่งพลังงานสำคัญในกระบวนการสังเคราะห์ด้วยแสง</td>
+                        <td>แสงแดดเพียงพอ</td>
+                    </tr>
+                    <tr>
+                        <td><strong>อากาศ (Air)</strong></td>
+                        <td>พืชใช้ CO₂ ในการสังเคราะห์แสง และใช้ O₂ ในการหายใจ</td>
+                        <td>อากาศถ่ายเทดี</td>
+                    </tr>
+                    <tr>
+                        <td><strong>ธาตุอาหาร (Nutrients)</strong></td>
+                        <td>พืชต้องการธาตุอาหารที่จำเป็น 16 ชนิดในการเจริญเติบโต</td>
+                        <td>ไนโตรเจน, ฟอสฟอรัส, โพแทสเซียม</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3><i class="fas fa-tools"></i> 3. การเตรียมเครื่องมือและอุปกรณ์</h3>
+            <p>เครื่องมือและอุปกรณ์ช่วยอำนวยความสะดวก ประหยัดเวลาและแรงงาน ทำให้งานมีคุณภาพและประสิทธิภาพ สามารถแบ่งประเภทตามการใช้งานได้ดังนี้:</p>
+            
+            <ul>
+                <li><strong>เครื่องมือเตรียมดิน:</strong> เช่น จอบ (สำหรับขุดดินแข็ง), เสียม (สำหรับขุดหลุมเล็ก), พลั่ว (สำหรับตักดินและปุ๋ย), คราด (สำหรับพรวนและเกลี่ยดิน)</li>
+                <li><strong>เครื่องมือดูแลรักษา:</strong> เช่น บัวรดน้ำ (สำหรับต้นกล้า), สายยาง, กรรไกรตัดกิ่ง</li>
+                <li><strong>อุปกรณ์อื่นๆ:</strong> เช่น ช้อนปลูก (สำหรับย้ายต้นกล้า), ถุงมือและรองเท้าบู๊ตเพื่อความปลอดภัย</li>
+            </ul>
+            
+            <h3><i class="fas fa-seedling"></i> 4. การเตรียมพันธุ์พืช</h3>
+            <p>เป็นขั้นตอนการคัดเลือกพันธุ์พืชที่ดีมาปลูกเพื่อให้ได้ผลผลิตสูงและมีคุณภาพ มี 2 แนวทางหลัก คือ:</p>
+            
+            <ol>
+                <li><strong>การขยายพันธุ์แบบอาศัยเพศ (การเพาะเมล็ด):</strong> เป็นวิธีธรรมชาติ ต้นทุนต่ำ เหมาะกับการปลูกพืชไร่, พืชสวนป่า, การปลูกผัก, และใช้ในงานปรับปรุงพันธุ์พืช</li>
+                <li><strong>การขยายพันธุ์แบบไม่อาศัยเพศ (ใช้ส่วนต่างๆ ของพืช):</strong> เป็นวิธีที่รวดเร็วและได้ต้นใหม่ที่มีลักษณะเหมือนต้นแม่ทุกประการ มีหลายวิธี เช่น การปักชำ, การตอนกิ่ง, การติดตา/ต่อกิ่ง/ทาบกิ่ง, การแยกหน่อ/แบ่งส่วน</li>
+            </ol>
+            
+            <h3><i class="fas fa-mountain"></i> 5. การเตรียมดินปลูกพืช</h3>
+            <p>การเตรียมดินที่ดีจะช่วยลดปัญหาวัชพืชและลดการใช้ปุ๋ยเคมีได้ มีขั้นตอนหลักดังนี้:</p>
+            
+            <ol>
+                <li><strong>วิเคราะห์ดิน:</strong> ตรวจสอบโครงสร้างดินและวัดค่าความเป็นกรด-ด่าง (pH) ดินที่เหมาะสมควรมีค่า pH ประมาณ 6.0-7.0</li>
+                <li><strong>พรวนดิน:</strong> ใช้จอบหรือเสียมขุดพรวนดินให้ร่วนซุยลึกประมาณ 20-30 ซม. เพื่อให้อากาศถ่ายเทและรากพืชชอนไชได้สะดวก</li>
+                <li><strong>เพิ่มอินทรียวัตถุ:</strong> ใส่ปุ๋ยคอก, ปุ๋ยหมัก หรือปุ๋ยพืชสด เพื่อเพิ่มธาตุอาหารและปรับปรุงโครงสร้างดิน</li>
+                <li><strong>ปรับปรุงตามสภาพปัญหา:</strong> หากดินเป็นกรดให้เติมปูนขาว หากเป็นดินทรายให้เพิ่มอินทรียวัตถุเพื่อช่วยในการอุ้มน้ำ</li>
+            </ol>
+            
+            <div class="memory-tips">
+                <h4><i class="fas fa-lightbulb"></i> เทคนิคการจำ:</h4>
+                <p>จำขั้นตอนการเพาะปลูกพืชด้วยคำว่า "ปัจจัย-เครื่องมือ-พันธุ์พืช-ดิน"</p>
+            </div>
+            
+            <div class="summary-box">
+                <h3><i class="fas fa-star"></i> สรุปหน่วยที่ 4</h3>
+                <p>การเพาะปลูกพืชประกอบด้วยการศึกษาปัจจัยที่เกี่ยวข้อง การเตรียมเครื่องมือ การเตรียมพันธุ์พืช และการเตรียมดิน ซึ่งล้วนเป็นพื้นฐานสำคัญสำหรับการเกษตรอย่างมีประสิทธิภาพ</p>
+            </div>
+            
+            <div class="content-nav">
+                <button onclick="switchTab('unit3')"><i class="fas fa-arrow-left"></i> หน่วยที่ 3: อาหารและโภชนาการ</button>
+                <button onclick="switchTab('quiz')">แบบทดสอบความรู้ <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+        
+        <!-- แบบทดสอบ -->
+        <div id="quiz" class="content-section">
+            <div class="breadcrumb">
+                <a href="#" onclick="switchTab('intro')">หน้าแรก</a> <span>></span> แบบทดสอบความรู้
+            </div>
+            
+            <h2><i class="fas fa-question-circle"></i> แบบทดสอบความรู้</h2>
+            <p>ทดสอบความเข้าใจของคุณเกี่ยวกับเนื้อหาการงานอาชีพ ม.4</p>
+            
+            <div class="quiz-container">
+                <div class="question">
+                    <p>1. ข้อใดไม่ใช่ทักษะในการทำงานตามหลักการทำงานเพื่อการดำรงชีวิต?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q1" value="a"> ทักษะการทำงานร่วมกัน</label>
+                        <label><input type="radio" name="q1" value="b"> ทักษะการจัดการงาน</label>
+                        <label><input type="radio" name="q1" value="c"> ทักษะการแสวงหาความรู้</label>
+                        <label><input type="radio" name="q1" value="d"> ทักษะการเล่นเกม</label>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <p>2. หลักการใดสำคัญที่สุดในการจัดการบ้าน?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q2" value="a"> การวางแผนการทำงาน</label>
+                        <label><input type="radio" name="q2" value="b"> การใช้เครื่องมือราคาแพง</label>
+                        <label><input type="radio" name="q2" value="c"> การจ้างคนอื่นมาทำให้</label>
+                        <label><input type="radio" name="q2" value="d"> การทำความสะอาดเฉพาะวันสำคัญ</label>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <p>3. ข้อใดคือประโยชน์ของการถนอมอาหาร?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q3" value="a"> เพิ่มมูลค่าอาหาร</label>
+                        <label><input type="radio" name="q3" value="b"> ยืดอายุการเก็บรักษา</label>
+                        <label><input type="radio" name="q3" value="c"> ลดการสูญเสียอาหาร</label>
+                        <label><input type="radio" name="q3" value="d"> ถูกทุกข้อ</label>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <p>4. ปัจจัยใดที่มีอิทธิพลต่อการเจริญเติบโตของพืช?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q4" value="a"> ดิน น้ำ และแสงสว่าง</label>
+                        <label><input type="radio" name="q4" value="b"> ราคาตลาดของพืช</label>
+                        <label><input type="radio" name="q4" value="c"> ความนิยมของพืชชนิดนั้น</label>
+                        <label><input type="radio" name="q4" value="d"> สีของดอกไม้</label>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <p>5. หลักการเลือกซื้ออาหาร "3 ป" ประกอบด้วยอะไรบ้าง?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q5" value="a"> ปลอดภัย ประโยชน์ ประหยัด</label>
+                        <label><input type="radio" name="q5" value="b"> ปลอดภัย ประหยัด ประณีต</label>
+                        <label><input type="radio" name="q5" value="c"> ประโยชน์ ประหยัด ประณีต</label>
+                        <label><input type="radio" name="q5" value="d"> ปลอดภัย ประโยชน์ ประณีต</label>
+                    </div>
+                </div>
+                
+                <button id="submit-quiz">ส่งคำตอบ</button>
+                <div id="quiz-result" class="result"></div>
+            </div>
+            
+            <div class="content-nav">
+                <button onclick="switchTab('unit4')"><i class="fas fa-arrow-left"></i> หน่วยที่ 4: การเพาะปลูกพืช</button>
+                <button onclick="switchTab('intro')">กลับไปหน้าแรก <i class="fas fa-home"></i></button>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>เว็บไซต์เพื่อการศึกษาเรื่องการงานอาชีพ ม.4 - พัฒนาเพื่อช่วยในการเรียนและสรุปเนื้อหา</p>
+        <p>จัดทำโดยนักเรียนชั้นมัธยมศึกษาปีที่ 4/4 โรงเรียน THEPBODINT</p>
+        <p>© 2025 การงานอาชีพศึกษา</p>
+    </footer>
+
+    <div class="scroll-to-top" onclick="scrollToTop()">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+
+    <script>
+        // ฟังก์ชันเปลี่ยนแท็บเนื้อหา
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                // ลบคลาส active จากแท็บทั้งหมด
+                document.querySelectorAll('.tab').forEach(t => {
+                    t.classList.remove('active');
+                });
+                
+                // เพิ่มคลาส active ให้แท็บที่คลิก
+                tab.classList.add('active');
+                
+                // ซ่อนเนื้อหาทั้งหมด
+                document.querySelectorAll('.content-section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                // แสดงเนื้อหาตามแท็บที่คลิก
+                const tabId = tab.getAttribute('data-tab');
+                document.getElementById(tabId).classList.add('active');
+                
+                // เลื่อนไปด้านบนของหน้า
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // ฟังก์ชันเปิด/ปิดเนื้อหาที่ซ่อนอยู่
+        function toggleContent(element) {
+            const content = element.querySelector('.interactive-content');
+            const icon = element.querySelector('span');
+            
+            if (content.style.display === 'block') {
+                content.style.display = 'none';
+                icon.textContent = '+';
+            } else {
+                content.style.display = 'block';
+                icon.textContent = '-';
+            }
+        }
+        
+        // ฟังก์ชันเปลี่ยนแท็บโดยตรง
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab').forEach(t => {
+                t.classList.remove('active');
+                if (t.getAttribute('data-tab') === tabId) {
+                    t.classList.add('active');
+                }
+            });
+            
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            document.getElementById(tabId).classList.add('active');
+            
+            // เลื่อนไปด้านบนของหน้า
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+        
+        // ฟังก์ชันตรวจสอบคำตอบแบบทดสอบ
+        document.getElementById('submit-quiz').addEventListener('click', () => {
+            const answers = {
+                q1: 'd',
+                q2: 'a',
+                q3: 'd',
+                q4: 'a',
+                q5: 'a'
+            };
+            
+            let score = 0;
+            const totalQuestions = Object.keys(answers).length;
+            
+            // ตรวจสอบคำตอบแต่ละข้อ
+            for (let i = 1; i <= totalQuestions; i++) {
+                const questionName = 'q' + i;
+                const selectedOption = document.querySelector(`input[name="${questionName}"]:checked`);
+                
+                if (selectedOption) {
+                    if (selectedOption.value === answers[questionName]) {
+                        score++;
+                        selectedOption.parentElement.style.color = 'green';
+                        selectedOption.parentElement.style.fontWeight = 'bold';
+                    } else {
+                        selectedOption.parentElement.style.color = 'red';
+                    }
+                }
+            }
+            
+            // แสดงผลลัพธ์
+            const resultElement = document.getElementById('quiz-result');
+            const percentage = (score / totalQuestions) * 100;
+            
+            let message = `คุณได้ ${score} จาก ${totalQuestions} คำตอบ (`;
+            message += `${percentage}%) - `;
+            
+            if (percentage >= 80) {
+                message += "ยอดเยี่ยม! คุณมีความเข้าใจเรื่องการงานอาชีพเป็นอย่างดี";
+                resultElement.style.backgroundColor = '#d4edda';
+                resultElement.style.color = '#155724';
+                resultElement.style.border = '2px solid #c3e6cb';
+            } else if (percentage >= 60) {
+                message += "ดี! คุณมีความเข้าใจในระดับดี แต่ยังมีส่วนที่ต้องศึกษาเพิ่มเติม";
+                resultElement.style.backgroundColor = '#fff3cd';
+                resultElement.style.color = '#856404';
+                resultElement.style.border = '2px solid #ffeaa7';
+            } else {
+                message += "ควรทบทวนเนื้อหาอีกครั้งเพื่อความเข้าใจที่ดียิ่งขึ้น";
+                resultElement.style.backgroundColor = '#f8d7da';
+                resultElement.style.color = '#721c24';
+                resultElement.style.border = '2px solid #f5c6cb';
+            }
+            
+            resultElement.innerHTML = message;
+            
+            // แสดงคำตอบที่ถูกต้อง
+            resultElement.innerHTML += `<br><br><strong>คำตอบที่ถูกต้อง:</strong><br>`;
+            resultElement.innerHTML += `1. ทักษะการเล่นเกม<br>`;
+            resultElement.innerHTML += `2. การวางแผนการทำงาน<br>`;
+            resultElement.innerHTML += `3. ถูกทุกข้อ<br>`;
+            resultElement.innerHTML += `4. ดิน น้ำ และแสงสว่าง<br>`;
+            resultElement.innerHTML += `5. ปลอดภัย ประโยชน์ ประหยัด`;
+            
+            // ปุ่มรีเซ็ตแบบทดสอบ
+            resultElement.innerHTML += `<br><br><button onclick="resetQuiz()">ทำแบบทดสอบอีกครั้ง</button>`;
+        });
+        
+        // ฟังก์ชันรีเซ็ตแบบทดสอบ
+        function resetQuiz() {
+            // ล้างการเลือกทั้งหมด
+            document.querySelectorAll('input[type="radio"]').forEach(radio => {
+                radio.checked = false;
+                radio.parentElement.style.color = '';
+                radio.parentElement.style.fontWeight = '';
+            });
+            
+            // ล้างผลลัพธ์
+            document.getElementById('quiz-result').innerHTML = '';
+            document.getElementById('quiz-result').style.backgroundColor = '';
+            document.getElementById('quiz-result').style.color = '';
+            document.getElementById('quiz-result').style.border = '';
+        }
+        
+        // ฟังก์ชันเลื่อนไปด้านบน
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+        
+        // แสดงปุ่มเลื่อนขึ้นเมื่อเลื่อนลง
+        window.addEventListener('scroll', () => {
+            const scrollToTopBtn = document.querySelector('.scroll-to-top');
+            if (window.scrollY > 300) {
+                scrollToTopBtn.classList.add('show');
+            } else {
+                scrollToTopBtn.classList.remove('show');
+            }
+        });
+    </script>
+</body>
+</html>
